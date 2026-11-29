@@ -19,6 +19,10 @@ print(my_list)
 bbb = my_list[::2]
 print(bbb)
 
+my_list2 = [1,2,3,4,5,6]
+print(my_list)
+b = my_list2[0:2]
+print(b)
 
 
 
