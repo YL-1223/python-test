@@ -66,13 +66,13 @@ print(f"集合{bbb4}中元素的数量为{bb}")
 #集合的遍历
 #因为集合不支持下标索引 所以不能用while 但可以用for循环
 aa = {"胡桃","琪亚娜","昔涟",1207,715,1112}
-b = []
-c = []
+b = set()
+c = set()
 for i in aa:
     if type(i) == int:
-        b.append(i)
+        b.add(i)
     elif type(i) == str:
-        c.append(i)
+        c.add(i)
 print(f"在集合aa内，为整数的元素为{b}，为字符串的元素为{c}")
 
 
