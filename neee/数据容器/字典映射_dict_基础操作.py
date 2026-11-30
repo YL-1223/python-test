@@ -42,3 +42,53 @@ shuju1 = my_dict1["胡桃"][1]
 print(my_dict1)
 print(shuju1)
 
+#字典的常用操作
+my_dict5 = {0:" ",1:"胡桃",2:"琪亚娜"}
+
+#新增元素 字典[key] = value,结果:字典被修改，新增元素
+my_dict5[3] = "昔涟"
+print(my_dict5)
+
+#更新元素 字典[key] = value,结果字典被修改,key原不存在就增加，存在就更新
+my_dict5[0] = "爱莉希雅"
+print(my_dict5)
+
+#元素删除 字典pop(key) 字典被修改
+my_dict5[4] = "[]"
+print(my_dict5)
+score = my_dict5.pop(4) #将4号元素取出
+print(score)
+print(my_dict5)
+
+#清空元素 字典.clear()
+my_dict5.clear()
+print(my_dict5)
+
+#获取全部key 字典.keys()
+mm = {1:10,2:"bb",3:"v",4:"时间",5:"人类",6:27}
+keys = mm.keys()
+print(keys)
+
+#字典遍历
+m = {}
+n = {}
+for key in keys:
+    if type(mm[key])==int:
+        m[key] = mm[key]
+    else:
+        n[key] = mm[key]
+print(f"在字典{mm}中\n整数字典为{m}\n非整数字典为{n}")
+
+# 还可以用字典本身做遍历
+m = {}
+n = {}
+for key in mm:
+    if type(mm[key])==int:
+        m[key] = mm[key]
+    else:
+        n[key] = mm[key]
+print(f"2在字典{mm}中\n2整数字典为{m}\n2非整数字典为{n}")
+
+#统计字典内的元素数量 len(字典)
+p = len(mm)
+print(p)
