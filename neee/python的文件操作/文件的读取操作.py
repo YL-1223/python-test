@@ -96,3 +96,6 @@ with open("python.txt","r")as f:
 with open("D:/test.txt","r",encoding="UTF-8") as f: #as f 一定要加
     for line in f:
         print(line)
+
+b = open("D:/你好.txt","r",encoding="UTF-8")
+print(f"在文件b中，read方法两字节为{b.read(2)}")
