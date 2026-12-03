@@ -24,4 +24,4 @@ print(f"在列表readlines中，'能'字有{b}个")
 hh = open("D:/文件读取操作练习.txt","r",encoding="UTF-8")
 #在read方法中 读取出的内容为字符串 可以直接用count统计
 print(f"在列表readlines中，'能'字有{hh.read().count("能")}个")
-
+hh.close()
