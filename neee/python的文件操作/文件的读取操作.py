@@ -13,7 +13,7 @@
 """
 open(name,mode,encoding)
 name 是要打开的目标文件名的字符串(可包含文件所在的具体路径)
-mode 设置打开文件的模式(访问模式): 只读'r' 写入'w' 追加等'a'
+mode 设置打开文件的模式(访问模式): 只读'r' 写入'w' 追加'a'的等
 encoding 编码格式(推荐使用UTF-8)
 
 f = open('python.txt','r',encoding= "UTF-8")
@@ -70,8 +70,6 @@ for line in open("python.txt","r"):
 f = open("D:/test.txt","r",encoding="UTF-8")
 for line in f:
     print(line)
-
-# 读写文件
 
 # 关闭文件
 #close()方法 关闭文件对象
