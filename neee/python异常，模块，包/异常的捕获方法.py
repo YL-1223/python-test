@@ -9,6 +9,8 @@ BUG分为两种形式
 捕获异常的作用
 提前假设某处会出现异常 做好提前准备 当真的出现异常时 可以有后续手段
 """
+
+print("---------------------捕获异常-----------------------")
 """
 基本语法
 try:
@@ -24,7 +26,7 @@ except:
     print("出现异常了，因为文件不存在，我将用'w'模式打开文件")
     f = open("D:/test2.txt","w")
 
-
+print("---------------------捕获指定异常-----------------------")
 """
 捕获指定异常
 try:
@@ -39,6 +41,7 @@ except NameError as e:
     print(e)
     print("出现变量未定义异常")
 
+print("---------------------捕获多个异常-----------------------")
 #捕获多个异常
 #当捕获多个异常 可以把要捕获的异常类型的名字 放到except后 并使用元组的方式进行书写
 """
@@ -47,3 +50,40 @@ try:
 except (NameError,ZeroDivisionError) as e:
     print("ZeroDivisionError错误...")
 """
+try:
+    1/0
+except (NameError,ZeroDivisionError) as e:
+    print(f"出现了{e}异常") #如果未正确设置捕获异常类型 那将无法捕获异常
+
+print("------------------------捕获所有异常----------------------------")
+#捕获所有异常
+"""
+基础语法
+
+还有
+try:
+
+except Exception as e: # Exception也表示捕获所有异常
+
+"""
+try:
+    print(1/0)
+except Exception as e:
+    print(f"捕获异常{e}")
+
+print("--------------------异常else--------------------------")
+#else表示的是如果没有异常要执行的代码
+"""
+try:
+    print(1)
+except Exception as e:
+    print("异常")
+else:
+    print("没有异常时执行")
+"""
+try:
+    print(1)
+except Exception as e:
+    print("异常")
+else:
+    print("没有异常时执行")
