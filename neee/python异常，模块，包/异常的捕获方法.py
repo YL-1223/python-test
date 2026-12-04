@@ -87,3 +87,47 @@ except Exception as e:
     print("异常")
 else:
     print("没有异常时执行")
+
+print("--------------------异常的finally--------------------------")
+#finally表示无论是否异常都要执行的代码
+#比如关闭文件
+"""
+try:
+    f = open("D:/t.txt","r")
+    print(f.read()))
+except Exception as e:
+    print("异常")
+    f = open("D:/t.txt","w")
+else:
+    print("没有异常时执行")
+finally:
+    f.close()
+    
+"""
+fw = None
+try:
+    f = open("D:/胡桃.txt","r")
+except Exception as e:
+    print("异常",e)
+    fw = open("D:/胡桃.txt","w")
+else:
+    f = open("D:/胡桃.txt","a")
+    f.write("胡桃")
+    print("无异常")
+finally:
+    if fw is not None:
+        fw.close()
+    f.close()
+print("-------with进阶--------")
+try:
+    with open("D:/琪亚娜.txt","r") as f:
+        print(f.read())
+except:
+    with open("D:/琪亚娜.txt","w") as f:
+        f.write("打开琪亚娜文件")
+else:
+    with open("D:/胡桃.txt","r") as f:
+        print(f.read())
+finally:
+    with open("D:/琪亚娜.txt", "r") as f:
+        print(f"强制输出{f.read()}")
