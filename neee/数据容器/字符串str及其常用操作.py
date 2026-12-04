@@ -48,7 +48,7 @@ print(bbb)
 bb = test.replace(" ","|")
 print(bb)
 #字符串分割 split
-split = test.split(" ")
+split = test.split(" ") #分割之后储存在列表中
 print(split)
 #字符串删除 strip
 strip = test.strip()
