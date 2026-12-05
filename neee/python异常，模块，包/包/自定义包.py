@@ -24,8 +24,18 @@ m1.bb()
 from my_package import my_module1 as m2
 m2.bb()
 
-#使用 *
+#使用__all__
 from my_package.my_module import *
 # bb() __all__ 和函数位置无关 无论是在上或在下 只要不在列表里 *就无法调用
 aa()
 cc(1,2)
+
+
+#在包中也有与__all__功能类似的文件
+#在__all__.py中 用__all__写入模块名 未写入的模块 *无法调用
+from my_package import *
+my_module.cc(3,4)
+#my_module1.bb()
+
+from my_package import my_module1
+my_module1.bb()
