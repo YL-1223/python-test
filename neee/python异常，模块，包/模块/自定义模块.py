@@ -21,3 +21,9 @@ from my_module import tt
 
 #使用main
 from my_module1 import t1
+
+#__all__变量
+#当时使用from __all__ import *时 只能调用__all__列表中的元素
+from __all__ import *
+test_A()
+#test_B()
