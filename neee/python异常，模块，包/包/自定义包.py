@@ -12,5 +12,20 @@ import 包名.模块名
 """
 import my_package.my_module
 import my_package.my_module1
+
 my_package.my_module.bb() #在包的管理下 哪怕功能重复也能正常使用
-my_package.my_module1.bb() #在包的管理下 哪怕功能重复也能正常使用
+my_package.my_module1.bb()
+
+
+
+#还可以from导入
+from my_package import my_module as m1
+m1.bb()
+from my_package import my_module1 as m2
+m2.bb()
+
+#使用 *
+from my_package.my_module import *
+# bb() __all__ 和函数位置无关 无论是在上或在下 只要不在列表里 *就无法调用
+aa()
+cc(1,2)

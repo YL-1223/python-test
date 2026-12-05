@@ -26,4 +26,4 @@ from my_module1 import t1
 #当时使用from __all__ import *时 只能调用__all__列表中的元素
 from __all__ import *
 test_A()
-#test_B()
+#test_B() #手动导入可以用
