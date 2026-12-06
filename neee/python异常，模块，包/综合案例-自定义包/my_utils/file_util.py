@@ -37,4 +37,9 @@ def print_file(file_name):
 if __name__ == "__main__":
     print_file(file_name = "D:/N.txt")
 
+#函数 append_to(file_name,data)) 接受文件路径以及传入数据 将数据追加写入到文件中
+def append_to(file_name,data):
+        with open(file_name,"a",encoding="UTF-8") as f:
+            f.write(data)
+
 
