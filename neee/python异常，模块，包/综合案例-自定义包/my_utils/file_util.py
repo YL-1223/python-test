@@ -9,7 +9,7 @@ def print_file(file_name):
         print("测试0")
         with open(file_name,"r",encoding="UTF-8") as f:
             print(f"文件路径{f}")
-    except ValueError:
+    except Exception as e:
         print("测试1")
         print("文件不存在")
         while True:
