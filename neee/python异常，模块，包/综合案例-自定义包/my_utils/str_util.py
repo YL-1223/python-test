@@ -12,5 +12,5 @@ def substr(s,x = 0,y = None):
     print(f"字符串切片为{s[x:y]}")
 
 if __name__ == "__main__":
-    print(str_reverse("hello world"))
-    print(substr("hello",0,5))
+    str_reverse("hello world")
+    substr("hello",0,5)
