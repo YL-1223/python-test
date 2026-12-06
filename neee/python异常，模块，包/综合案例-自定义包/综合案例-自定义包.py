@@ -8,3 +8,13 @@ file_util.py
 如果文件不存在则捕获异常 输出提示信息 通过finally关闭文件
 函数 append_to(file_name,data)) 接受文件路径以及传入数据 将数据追加写入到文件中
 """
+
+from my_utils import file_util
+from my_utils import str_util
+import time
+
+
+file_util.print_file("D:/hello.txt")
+time.sleep(2)
+str_util.str_reverse("hello world")
+str_util.substr("hello world",0,2)
