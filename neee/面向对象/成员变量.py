@@ -26,10 +26,9 @@ class lei:
     def lei_xinwei(self):
         print(f"大家好，我的名字是{self.name}")
     def l(self,nn):
-        print(f"你好啊{nn}")
+        print(f"你好啊{nn}，{self.name}")#传参时可以不管self
 lei_i = lei()
 lei_i.name = "编号1"
 lei_i.lei_xinwei()
 
 #传参时可以不管self
-lei_i.l("世界")
