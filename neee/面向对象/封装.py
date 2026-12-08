@@ -34,20 +34,21 @@ print(phone.__voitage)#除非赋值 不然报错 无效
 
 #私有成员无法被类对象使用 但是可以被其他的成员变量使用
 class Phone1:
-    __int = 0
+    __int = 5
+    jia = None
     def __bb(self):
-        print("切换模式")
-    def __keep(self):
-        print("模式停滞")
-    def b(self):
-        if self.__int >= 1:
-            print("状态良好")
-        elif self.__int >= 5:
-            self.__bb()
+        if 7 <= self.__int + int(self.jia) >= 5:
+            print("切换模式")
         else:
-            self.__keep()
-            print("状态异常")
+            print("模式停滞")
+    def b(self):
+        try:
+            self.__bb()
+            print("正在运行")
+        except Exception as e:
+            print(f"{e}状态异常")
 bbb = Phone1()
-bbb.b()
+bbb.jia = input("请输入电压")
+bbb.b() #私有成员在类中提供仅供内部使用的属性和方法 不对外开放 类对象不能使用
 
 
