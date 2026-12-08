@@ -50,3 +50,31 @@ ccc.jia()
 ccc.xin()
 ccc.bbbbb()
 ccc.ss() #父类排布顺序不用管
+
+
+print("-------pass关键字--------")
+class pp(Ba,Phone2):
+    pass #pass关键字 表示这里面没有内容跳过 可以用来继承功能又不相加新功能时用
+c = pp()
+c.jia()
+c.xin()
+
+# 多继承中 如果有同名成员 那默认以从左到右为优先级
+#先继承的保留 后继承的被覆盖
+class ppp:
+    def jia(self):
+        print("同名继承")
+
+print("----------同名成员----------")
+class bp(ppp,Phone1):
+    pass
+
+c = bp()
+c.jia()
+
+print("-----------反方向------------")
+class bp(Phone1,ppp):
+    pass
+
+c = bp()
+c.jia()
