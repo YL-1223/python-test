@@ -27,5 +27,27 @@ phone.init = "名字"
 phone.pro = 12
 phone.bb()
 
-phone.__voitage = "你好" #不报错 但无效
-phone.__keep() #报错
+phone.__voitage = "你好"
+# phone.__keep() #报错
+print(phone.__voitage)#除非赋值 不然报错 无效
+
+
+#私有成员无法被类对象使用 但是可以被其他的成员变量使用
+class Phone1:
+    __int = 0
+    def __bb(self):
+        print("切换模式")
+    def __keep(self):
+        print("模式停滞")
+    def b(self):
+        if self.__int >= 1:
+            print("状态良好")
+        elif self.__int >= 5:
+            self.__bb()
+        else:
+            self.__keep()
+            print("状态异常")
+bbb = Phone1()
+bbb.b()
+
+
