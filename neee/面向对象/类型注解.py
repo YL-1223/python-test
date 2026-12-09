@@ -65,8 +65,14 @@ my_list: list[int] = [1, 2, 3]
 
 可以描述混合的类型
 如 my_list = [1,2,'hello','world']
-
+语法
 from typing import Union
 my_list: list[Union[int,str]] = [1, 2, 3，'hello', 'world'] 表示里面存储的数据要么是int要么是str
 my_dict: dict[str,Union[int,str]] = {'hello':'world','你好':123} 表示key value
 """
+from typing import Union
+
+def faunc(data: Union[str,int]) -> Union[str,int]:
+    return data
+print(f"{faunc(10)}")
+print(f"{faunc("你好")}")
