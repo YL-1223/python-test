@@ -33,3 +33,31 @@ print(f"{cc.name}")
 使用成员变量 super().成员变量
 使用成员方法 super().成员方法()
 """
+class nat:
+    byt = 12
+    def berit(self):
+        print("调用父类成员方法")
+        print(self.byt)
+        print("父类成员方法")
+class nat1(nat):
+    byt = 23
+    def berit(self):
+        print(f"父类成员变量{nat.byt}\n子类成员变量{self.byt}")
+        nat.berit(self) #输出的是23 所以父类中书写的逻辑在子类中调用时用的数据是父类复写后的成员变量
+        print("新功能")
+nat1 = nat1()
+nat1.berit()
+#只可以在子类内部调用父类的同名成员 子类的实体对象调用默认是调用子类复写
+print("------------super()-------------")
+class nat2(nat):
+    bytb = 22
+    def berit(self):
+        print("父类成员变量")
+class nat3(nat2):
+    bytb = 25
+    def berit(self):
+        print(f"初始父类成员变量{super().byt}\n父类成员{super().bytb}\n子类成员变量{self.byt}")
+        super().berit()
+        print("子类成员变量")
+natt = nat3()
+natt.berit()
