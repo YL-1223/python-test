@@ -45,3 +45,28 @@ my_list: list[int] = [1, 2, 3] #表示my_list为list类型 里面存储的数据
 class bb:
     var_3 = "你好" #type:str  #表示数据类型为str
     var_4 = json.loads('{"hello":"world"}') #type:dict[str,str] #将字符串转化为字典
+
+#类型注解 在午饭直接看出变量注释时会添加变量的类型注解
+#是提示性的 非决定性的
+
+"""
+函数(方法)形参 返回值 进行类型注解
+def 函数方法名(形参名:类型，形参名:类型...) -> 返回值类型:
+    pass
+    return
+"""
+def hello(x:int,y:int) -> int:
+    return x + y
+print(f"{hello(10,20)}")
+
+"""
+Union类型
+my_list: list[int] = [1, 2, 3]
+
+可以描述混合的类型
+如 my_list = [1,2,'hello','world']
+
+from typing import Union
+my_list: list[Union[int,str]] = [1, 2, 3，'hello', 'world'] 表示里面存储的数据要么是int要么是str
+my_dict: dict[str,Union[int,str]] = {'hello':'world','你好':123} 表示key value
+"""
