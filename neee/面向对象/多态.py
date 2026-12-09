@@ -1,0 +1,33 @@
+#多态
+"""
+多态 多种状态 即完成某个行为时 使用不同的对象会得到不同的状态
+同样的行为(函数) 传入不同的对象 得到不同的状态
+多态常作用在继承关系上
+
+"""
+
+class Animal:
+    def speak(self):
+        pass
+class Dog(Animal):
+    def speak(self):
+        print("dog")
+class Cat(Animal):
+    def speak(self):
+        print("cat")
+
+def make(a): #以父类做声明定义以子类做实际工作
+    a.speak() #该函数提供一个统一指令speak() 变量a接收子类对象
+
+
+cat = Cat() #子类对象
+dog = Dog()
+make(cat)# 函数接收子类对象 统一调用方法speak()
+make(dog)
+
+"""
+咕咕嘎嘎 我领悟了多态的核心
+
+父类提供的方法名是所有子类能通过函数接口的钥匙
+就是这个方法名能让子类可以通过同样的行为输出不同的状态
+"""
