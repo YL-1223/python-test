@@ -1,0 +1,47 @@
+"""
+pycharm可以通过类型注解来提示功能
+在代码中涉及数据交互的地方 提供数据类型的注解
+
+基础类型注解
+var_1: int = 10
+var_2: float = 2.2
+var_3: str = 'hello'
+var_4: bool = True
+
+类对象数据类型注解
+class Student:
+    pass
+stu: Student = student()
+
+基础容器类型注解
+my_list: list = []
+mu_tuple: tuple = ()
+my_set: set = set()
+mu_dict: dict = ()
+mu_str: str = 'hello'
+
+容器类型详细注解
+my_list: list[int] = [1，2，3]
+my_tuple: tuple[int,str,float] = (1，十几件，1.2)
+my_set: set[int] = {1, 2, 3}
+my_dict: dict[str,int] = {'你好':666}
+元组类型设置类型详细注解 需要将每一个元素都标记出来
+字典类型设置类型详细注解 需要两个类型 第一个是key 第二个是value
+"""
+import json
+
+#变量注解
+var_1: int = 10 #表示在变量var_1里存储的类型是整数
+#类注解
+class var_2:
+    pass
+stu: var_2 = var_2()#表示类类型 stu对象是var_2类型 类对象为var_2()
+#数据容器注解
+my_list: list[int] = [1, 2, 3] #表示my_list为list类型 里面存储的数据类型为int
+
+#注释注解
+##type:类型
+
+class bb:
+    var_3 = "你好" #type:str  #表示数据类型为str
+    var_4 = json.loads('{"hello":"world"}') #type:dict[str,str] #将字符串转化为字典
