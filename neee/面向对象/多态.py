@@ -17,14 +17,16 @@ class Cat(Animal):
     def speak(self):
         print("cat")
 
-def make(a): #以父类做声明定义以子类做实际工作
+def make(a):#以父类做声明定义以子类做实际工作
+    print("函数make()中承载多态所要输出的功能")
     a.speak() #该函数提供一个统一指令speak() 变量a接收子类对象
 
 
 cat = Cat() #子类对象
 dog = Dog()
-make(cat)# 函数接收子类对象 统一调用方法speak()
 make(dog)
+make(cat)# 函数接收子类对象 统一调用方法speak()
+
 
 """
 咕咕嘎嘎 我领悟了多态的核心
@@ -42,12 +44,13 @@ class Animal:
 抽象类 含有抽象方法的类称之为抽象类
 
 配合多态 完成
-抽象的父类设计 (设计标准) 顶层抽象 顶层设计
+抽象的父类设计 (设计标准) 顶层抽象 顶层设计 但不直接使用 配合多态完成多种功能
 具体的子类实现 (实现标准)
 """
 
 class Ac:
     def speak(self):
+        print("hello")
         pass
     def ac(self):
         pass
@@ -60,15 +63,18 @@ class Do(Ac):
     def be(self):
         print("b")
     def ac(self):
+        super().speak() #这玩意好像不用特地放在对应的被复写的父类方法下
         print("c")
 
 def mm(bb:Ac):
     bb.speak()
-    bb.be()
+    # bb.be()
     bb.ac()
 
 cc = Do()
 
-cc.speak()
-cc.be()
-cc.ac()
+# cc.speak()
+# cc.be()     mm(cc)会输出在函数中记录的方法 没写就没有
+# cc.ac()
+
+mm(cc)
