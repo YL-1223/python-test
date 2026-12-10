@@ -17,3 +17,22 @@ def sleep():
 fn1 = outer(sleep)
 fn1()
 
+
+#装饰器的语法糖写法 注:上面那个一般写法是用来理解的 实际用那就真纯装饰
+#下面才是真好玩有趣的写法
+
+def bblb(a):
+    def bbb():
+        print("颤抖吧凡人，嘎嘎嘎嘎嘎嘎嘎嘎嘎嘎")
+        a()
+        print("呱呱呱呱呱呱，咕咕嘎嘎")
+    return bbb
+
+@bblb #注意这里 语法糖 @一下装饰 将sleep作为参数传入bblb中 赋值给a
+def sleep():
+    import random
+    import time
+    print("手舞足蹈")
+    time.sleep(random.randint(1,5))
+
+sleep()
