@@ -29,9 +29,24 @@ def tiaowu():
         print("跳舞")
         time.sleep(1)
 
+class A:
+    def bb(self,n):
+        while True:
+            print(f"你好,{n}")
+            time.sleep(1)
+
+class B:
+    def cc(self):
+        while True:
+            print("你好啊，千")
+            time.sleep(1)
+aa = A()
+
+a = threading.Thread(target=aa.bb,args=("世界",))
 changge_duoxiancheng = threading.Thread(target=changge,args=("唱歌","hello")) #创建了一个线程
 tiaowu_duoxiancheng = threading.Thread(target=tiaowu)
 tiaowu_duoxiancheng.start() #运行该线程
 changge_duoxiancheng.start()
+a.start()
 
 
