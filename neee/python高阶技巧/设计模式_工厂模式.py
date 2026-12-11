@@ -11,7 +11,7 @@ class B:
 class C:
     pass
 
-class D:
+class D_Factory:
     def gongchang(self,biaoji):
         if biaoji == 'a':
             return A
@@ -20,7 +20,7 @@ class D:
         else:
             return C
 
-duixiang = D()
+duixiang = D_Factory()
 
 A_duixiang = duixiang.gongchang('a')
 B_duixiang = duixiang.gongchang('b')
