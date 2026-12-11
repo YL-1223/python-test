@@ -13,7 +13,7 @@ def guaniianzi(name,y,z):
 
 guaniianzi(name="小宁",y=1,z=2)
 guaniianzi(y=1,name="小宁",z=2)#关键字参数可以不用按顺序排
-guaniianzi("小宁",y=1,z=2)#关键字参数可以和位置参数混用
+guaniianzi("小宁",y=1,z=2)#关键字参数可以和位置参数混用 但位置参数一定要在位置上
 
 # 不定长参数
 #可变参数 用于不确定调用的时候会传递多少个参数(不传参可以)的场景
@@ -29,7 +29,7 @@ weizhi("你好")
 weizhi("你好",12)
 """
 def weizhi(*args):
-    print(f"内容是{args}类型是{type(args)}")
+    print(f"内容是{args}类型是{type(args)}，另一个是{args}")
 
 
 weizhi("你好")
