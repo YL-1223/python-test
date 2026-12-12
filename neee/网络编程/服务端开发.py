@@ -17,16 +17,20 @@ socket服务端编程
 1 创建socket对象
 import socket
 socket_server = socket.socket()
+
 2 绑定socket_server到指定IP和地址
-socket_server.bind(host,port)
-3 服务端开始监听端口
+socket_server.bind(host,port) 传入指定的IP和端口 让当前的对象绑定在一个IP地址和端口上 成为服务端
+
+3 服务端开始监听绑定的端口
 socket_server.listen(backlog)
 #backlog为int整数 表示允许的连接数量 超出的会等待 可以不填 不填会自动设置一个合理值
+
 4 接收客户端连接 获取连接对象
-conn.address = socket_server.accept()
+conn,address = socket_server.accept()
 print(f"接收到客户端连接 连接来自:{address}")
 #accept方法是阻塞方法 如果没有连接 会卡在当前一行不向下执行代码
 #accept返回的是一个二元元组 可以使用上述形式 用两个变量接收二元元组的两个元素
+
 5 客户端连接后 通过recv方法 接收客户端发送的消息
 while True:
     data = conn.recv(1024).decode('UTF-8')
@@ -37,6 +41,7 @@ while True:
     print('接收到发送来的数据:',data)
 #可以通过while True无限循环来持续和客户端进行数据交互
 #可以通过判定客户端发来的特殊标记 如exit 来退出无限循环
+
 6 通过conn(客户端当次连接对象)，调用send方法可以回复消息
 while True:
     data = conn.recv(1024).decode('UTF-8')
@@ -44,5 +49,41 @@ while True:
         break
     print('接收到发送来的数据:',data)
     conn.send('你好啊哈哈哈哈'.encode('UTF-8'))
+
 7 conn(客户端当次连接对象)和socket_server对象调用close方法 关闭连接
 """
+import socket
+#
+aa = socket.socket()
+
+aa.bind(("胡桃",715)) #要传入一个元组 ("主机名",端口的数字) 理论上来说是自定义的
+
+aa.listen(2) #表示允许链接的数量
+
+conn,address = aa.accept() #accpet()返回的是一个二元元组 就是只有两个数据的元组
+#通过变量1，变量2 = 服务端对像.accept()的形式直接接收二元元组内的两个元素
+#conn,address表示两个变量
+# bb:tuple = aa.accept() 也可以这样写
+# conn = bb[0] 客户端和服务端的连接对象 bb端的0号元素
+# address = bb[1] 客户端的地址信息 bb端的1号元素
+print(f"接收到客户端消息,来自{address}")
+
+#接收客户端信息 要使用客户端和服务端的本次连接conn 而非服务端对象aa
+while True:
+    #recv也是阻塞方法
+    b = conn.recv(1024).decode('UTF-8') #通过和客户端的本次连接对象 加recv()方法 加decode解码
+    if b == 'bye':
+        break
+    print(f"接收到发送来的数据:",b)
+
+#回复消息
+while True:
+    b = conn.recv(1024).decode('UTF-8')
+    if b == "bye":
+        break
+    cc = input("请输入你要回复的东西:")
+    conn.send(cc.encode("UTF-8")) #send()需要传入的是bytes字节数组 但cc是字符串 通过encode()方法编码为bytes字节数组
+
+#关闭连接
+conn.close() #关闭和客户端的连接
+aa.close() #关闭本次服务端连接 不管就可以接收下一个连接
