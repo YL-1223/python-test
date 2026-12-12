@@ -56,7 +56,7 @@ import socket
 #
 aa = socket.socket()
 
-aa.bind(("胡桃",715)) #要传入一个元组 ("主机名",端口的数字) 理论上来说是自定义的
+aa.bind(("",715)) #要传入一个元组 (IP地址,端口的数字) 理论上来说是自定义的 但IP地址要看IP 本机就是127.0.0.1或者本机名
 
 aa.listen(2) #表示允许链接的数量
 
@@ -74,13 +74,10 @@ while True:
     b = conn.recv(1024).decode('UTF-8') #通过和客户端的本次连接对象 加recv()方法 加decode解码
     if b == 'bye':
         break
-    print(f"接收到发送来的数据:",b)
-
-#回复消息
-while True:
-    b = conn.recv(1024).decode('UTF-8')
-    if b == "bye":
+    elif not b:
         break
+    print(f"接收到发送来的数据:",b)
+    # 回复消息
     cc = input("请输入你要回复的东西:")
     conn.send(cc.encode("UTF-8")) #send()需要传入的是bytes字节数组 但cc是字符串 通过encode()方法编码为bytes字节数组
 
