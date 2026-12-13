@@ -56,30 +56,56 @@ import socket
 aa = socket.socket()
 
 aa.bind(("",8888)) #要传入一个元组 (IP地址,端口的数字) 理论上来说是自定义的 但IP地址要看IP 本机就是127.0.0.1或者本机名
+# 8888是端口号可自定义
 
 aa.listen(2) #表示允许链接的数量
 
 conn,address = aa.accept() #accpet()返回的是一个二元元组 就是只有两个数据的元组
+#conn表示此次链接 服务端和连上的那个客户端此次对话都赋值给它 address是连接上的客户端地址赋值给它
+
 #通过变量1，变量2 = 服务端对像.accept()的形式直接接收二元元组内的两个元素
 #conn,address表示两个变量
-# bb:tuple = aa.accept() 也可以这样写
-# conn = bb[0] 客户端和服务端的连接对象 bb端的0号元素
-# address = bb[1] 客户端的地址信息 bb端的1号元素
+# bb:tuple = aa.accept() 也可以这样写 bb承接一个二元元组 0号元素是此次链接 1号元素是客户端的IP地址
+# conn = bb[0] 客户端和服务端的连接对象 bb端的0号元素 表示此次链接
+# address = bb[1] 客户端的地址信息 bb端的1号元素 是一个元组 存的是像("127.0.0.1",客户端端口号)这样的信息
 print(f"接收到客户端消息,来自{address}")
 
 #接收客户端信息 要使用客户端和服务端的本次连接conn 而非服务端对象aa
 while True:
-    #recv也是阻塞方法
-    b = conn.recv(1024).decode('UTF-8') #通过和客户端的本次连接对象 加recv()方法 加decode解码
+    #recv也是阻塞方法 连接客户端后 通过recv接收客户端信息 decode解码
+    b = conn.recv(1024).decode('UTF-8') #通过和客户端的本次连接对象 加recv()方法接受信息 加decode解码
     if b == 'bye':
         break
     elif b != b:
         break
     print(f"接收到发送来的数据:",b)
-    # 回复消息
+    # 回复消息 赋值给一个变量 该变量通过conn此次链接对像通过send方法回复
+    # 该变量加encode编码传给客户端 客户端在通过怕decode解码
     cc = input("请输入你要回复的东西:")
     conn.send(cc.encode("UTF-8")) #send()需要传入的是bytes字节数组 但cc是字符串 通过encode()方法编码为bytes字节数组
 
 #关闭连接
-conn.close() #关闭和客户端的连接
-aa.close() #关闭本次服务端连接 不管就可以接收下一个连接
+conn.close() #关闭和这个客户端的连接
+aa.close() #关闭本次服务端连接 aa连的是服务端socket 是整个服务端的监听器 关掉就是把定义的那个8888窗口撤掉
+
+"""
+在网络中
+发送方(客户端)
+'你好' 通过encode()编码 变成字节 给send() 转 给网络
+
+接受方(服务端)
+网络 转 recv()传入字节 转给 decode()解码 传出 '你好'
+
+send()是socket对象的方法 负责把字节发出
+encode()是字符串方法 负责把字符串变成字节
+recv()是socket对象方法 负责接收字节
+decode()是字节方法 负责把字节变回字符串 
+
+相当于socket对象是个寄信的
+encode和decode是翻译的
+
+encode是字符串(str)类的方法
+decode是字节(bytes)类的方法
+
+网络通信只传字节
+"""
