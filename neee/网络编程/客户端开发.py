@@ -31,7 +31,8 @@ import socket
 
 bb = socket.socket()
 
-bb.connect(("127.0.0.1",8888)) #客户端一直使用的是bb对象
+bb.connect(("127.0.0.1",8888)) #客户端一直使用bb对象
+# 127.0.0.1是服务端所在的楼(不可自定义) 8888是服务端的门牌号(可自定义)
 
 # #发送消息
 # bb.send("你好".encode("UTF-8"))
@@ -49,7 +50,7 @@ while True:
         break
     elif nn != nn:
         break
-    bb.send(nn.encode("UTF-8"))
-    ff = bb.recv(1024)
+    bb.send(nn.encode("UTF-8")) #发送消息
+    ff = bb.recv(1024) #接收返回的消息
     print("服务端回复消息为",ff.decode("UTF-8"))
 bb.close()
