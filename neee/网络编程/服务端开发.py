@@ -53,10 +53,9 @@ while True:
 7 conn(客户端当次连接对象)和socket_server对象调用close方法 关闭连接
 """
 import socket
-#
 aa = socket.socket()
 
-aa.bind(("",715)) #要传入一个元组 (IP地址,端口的数字) 理论上来说是自定义的 但IP地址要看IP 本机就是127.0.0.1或者本机名
+aa.bind(("",8888)) #要传入一个元组 (IP地址,端口的数字) 理论上来说是自定义的 但IP地址要看IP 本机就是127.0.0.1或者本机名
 
 aa.listen(2) #表示允许链接的数量
 
@@ -74,7 +73,7 @@ while True:
     b = conn.recv(1024).decode('UTF-8') #通过和客户端的本次连接对象 加recv()方法 加decode解码
     if b == 'bye':
         break
-    elif not b:
+    elif b != b:
         break
     print(f"接收到发送来的数据:",b)
     # 回复消息
