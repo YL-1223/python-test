@@ -87,5 +87,5 @@ c1 = re.findall("你好",c) #全局搜索 输出一个列表 从0号到最后一
 print(c1)
 
 c3 = '12345 你 好 6789 世界 你 好 你 好'
-c4 = re.findall("你好",c3)
+c4 = re.findall("你好",c3)  #没有匹配选项就返回None
 print(c4)
