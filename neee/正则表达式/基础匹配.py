@@ -42,3 +42,29 @@ a3 = re.match("你好啊",a2) #在match方法中 检测是从第零号元素依�
 print(a3)
 # print(a3.span())
 # print(a3.group())
+
+#search
+"""
+search(匹配规则 被匹配字符串)
+搜索整个字符串 找出匹配的 从前往后 找到第一个后 就停止 不会继续往后
+s = '123456789 你好 世界 你好123456789'
+
+b = re.search('你好',s) 只找第一个
+print(b) 输出<re.Match object; span=(10,12),match='你好'>
+print(b.span()) 输出(10,12) 
+print(b.group()) 输出你好
+
+要是找不到返回 None
+"""
+b = '123456789 你好 世界 你好123456789'
+b1 = re.search("你好",b)
+print(b1)
+print(b1.span())
+print(b1.group())
+
+b = '123456789 你1好 世界 你1好123456789'
+b2 = re.search("你好",b) #在目标字符里或搜索选项对不上都会返回None
+print(b2)
+# print(b2.span())
+# print(b2.group())
+
