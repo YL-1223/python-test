@@ -57,7 +57,7 @@ print(b.group()) 输出你好
 要是找不到返回 None
 """
 b = '123456789 你好 世界 你好123456789'
-b1 = re.search("你好",b)
+b1 = re.search("你好",b) #全局寻找 但只找一个 找到第一个就收手
 print(b1)
 print(b1.span())
 print(b1.group())
@@ -68,3 +68,24 @@ print(b2)
 # print(b2.span())
 # print(b2.group())
 
+#find all
+"""
+find all(匹配规则,被匹配字符串)
+匹配整个字符串 找出全部匹配项
+
+s = '12345 你好 6789 世界 你好 你 好'
+
+c = re.findall('你好',s) 
+print(c) ['你好','你好'] 有几个就找几个 所有匹配项都整理在一个列表中输出
+
+找不到的话 返回空list: []
+
+"""
+
+c = '12345 你好 6789 世界 你好 你 好'
+c1 = re.findall("你好",c) #全局搜索 输出一个列表 从0号到最后一次检测一遍
+print(c1)
+
+c3 = '12345 你 好 6789 世界 你 好 你 好'
+c4 = re.findall("你好",c3)
+print(c4)
