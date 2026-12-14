@@ -9,7 +9,7 @@ import threading
 thread_obj = threading.Thread([group[, target [, name [, args [, kwargs]]]]])
 group:暂时无法使用 未来功能的预留参数
 target:执行的目标任务名
-args:以元组的方式各i执行任务传参
+args:以元组的方式给执行任务传参
 kwargs:以字典的方式给执行任务传参
 name:线程名 一般不用设置 相当于工号
 
@@ -35,11 +35,11 @@ class A:
             print(f"你好,{n}")
             time.sleep(1)
 
-class B:
-    def cc(self):
-        while True:
-            print("你好啊，千")
-            time.sleep(1)
+# class B:
+#     def cc(self):
+#         while True:
+#             print("你好啊，千")
+#             time.sleep(1)
 aa = A()
 
 a = threading.Thread(target=aa.bb,args=("世界",))
