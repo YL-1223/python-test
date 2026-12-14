@@ -16,6 +16,7 @@ python正则表达式 使用re模块 并基于re模块中的三个基础方法�
 re.match(匹配规则，被匹配字符串)
 从被匹配字符串开头开始匹配 匹配成功返回匹配对象(包含匹配的信息) 匹配不成功返回空
 
+import re
 a = '你好 世界' 目标字符串
  
 a1 = re.match('你好',a) 匹配规则 被匹配字符
@@ -28,3 +29,16 @@ a1 =re.match('你好',a)
 print(a1) 输出None
 
 """
+import re
+a = "你好啊1 世界"
+a1 = re.match("你好啊",a) #字符串是天然的列表 每个字都是一个元素
+print(a1)
+print(a1.span())
+print(a1.group())
+
+a2 = "1你好啊 你好啊 世界"
+
+a3 = re.match("你好啊",a2) #在match方法中 检测是从第零号元素依次往后的 头部没对上就不继续匹配
+print(a3)
+# print(a3.span())
+# print(a3.group())
