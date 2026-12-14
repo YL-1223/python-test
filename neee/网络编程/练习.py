@@ -9,8 +9,6 @@ ab.listen(2)
 cc,bb = ab.accept()
 print(f"连接到客户端{bb}")
 
-
-
 while True:
     d = cc.recv(1024).decode()
     if d == "":
