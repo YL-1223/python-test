@@ -12,8 +12,8 @@ import os
 
 def funce():
     print(os.listdir("")) #列出指定文件夹有哪些内容
-    print(os.path.isdir("")) #判断输入的路径是否是文件夹 是就True
-    print(os.path.exists("")) #判断路径是否存在
+    print(os.path.isdir("")) #判断输入的路径是否是文件夹 是就True 不是False
+    print(os.path.exists("")) #判断路径是否存在 存在True 不存在False
 
 #递归记得调用的时候自加一下 不然返回值没接不住没什么用
 """
